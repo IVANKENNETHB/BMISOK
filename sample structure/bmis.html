@@ -1,0 +1,3101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMIS – Barangay Management Information System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- ============================================================
+     PAGE: LOGIN
+============================================================ -->
+    <div id="page-login" class="page page-active">
+      <div class="login-grid">
+        <div class="login-left">
+          <div>
+            <div class="ll-badge">🏛️ Official Government System</div>
+            <div class="ll-title">Barangay Management Information System</div>
+            <div class="ll-sub">
+              Modernizing governance for Filipino communities — from resident
+              management to certificate issuance.
+            </div>
+            <div class="ll-features">
+              <div class="ll-feat">
+                <div class="ll-feat-dot"></div>
+                Resident & Household Management
+              </div>
+              <div class="ll-feat">
+                <div class="ll-feat-dot"></div>
+                Certificate & Document Issuance
+              </div>
+              <div class="ll-feat">
+                <div class="ll-feat-dot"></div>
+                Blotter Records & Complaints
+              </div>
+              <div class="ll-feat">
+                <div class="ll-feat-dot"></div>
+                Finance & Revenue Tracking
+              </div>
+              <div class="ll-feat">
+                <div class="ll-feat-dot"></div>
+                Community Events & Announcements
+              </div>
+            </div>
+          </div>
+          <div class="ll-footer">
+            Republic of the Philippines · Barangay Management Division
+          </div>
+        </div>
+
+        <div class="login-right">
+          <div class="lr-heading">Welcome Back</div>
+          <div class="lr-sub">Sign in to your BMIS account to continue</div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input
+              type="email"
+              class="form-input"
+              id="loginEmail"
+              placeholder="user@bmis.gov.ph"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="loginPassword"
+              placeholder="••••••••"
+            />
+          </div>
+          <button class="btn-login" onclick="doLogin()">
+            Sign In to Dashboard
+          </button>
+
+          <div class="demo-section">
+            <div class="demo-title">Demo Accounts</div>
+            <div
+              class="demo-item"
+              onclick="autofill('maria@bmis.gov.ph', 'password')"
+            >
+              <span class="demo-role">👑 Super Admin</span
+              ><span class="demo-email">maria@bmis.gov.ph</span>
+            </div>
+            <div
+              class="demo-item"
+              onclick="autofill('admin@bmis.gov.ph', 'password')"
+            >
+              <span class="demo-role">🏛️ Admin</span
+              ><span class="demo-email">admin@bmis.gov.ph</span>
+            </div>
+            <div
+              class="demo-item"
+              onclick="autofill('juan@resident.gov.ph', 'password')"
+            >
+              <span class="demo-role">👤 Resident</span
+              ><span class="demo-email">juan@resident.gov.ph</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     PAGE: ADMIN DASHBOARD
+============================================================ -->
+    <div id="page-admin" class="page">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">🏛️</div>
+          <div class="brand-name">Barangay San Jose</div>
+          <div class="brand-sub">Management System</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Main</div>
+          <div
+            class="nav-item active"
+            onclick="adminSection('dashboard', this)"
+          >
+            <span class="nav-icon">📊</span>Dashboard
+          </div>
+          <div class="nav-item" onclick="adminSection('residents', this)">
+            <span class="nav-icon">👥</span>Residents<span class="nav-badge"
+              >2,841</span
+            >
+          </div>
+          <div class="nav-item" onclick="adminSection('households', this)">
+            <span class="nav-icon">🏠</span>Households<span class="nav-badge"
+              >694</span
+            >
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Services</div>
+          <div class="nav-item" onclick="adminSection('documents', this)">
+            <span class="nav-icon">📄</span>Documents<span class="nav-badge"
+              >127</span
+            >
+          </div>
+          <div class="nav-item" onclick="adminSection('certificates', this)">
+            <span class="nav-icon">🎖️</span>Certificates
+          </div>
+          <div class="nav-item" onclick="adminSection('blotter', this)">
+            <span class="nav-icon">⚠️</span>Blotter<span class="nav-badge"
+              >9</span
+            >
+          </div>
+          <div class="nav-item" onclick="adminSection('officials', this)">
+            <span class="nav-icon">👔</span>Officials
+          </div>
+          <div class="nav-item" onclick="adminSection('finance', this)">
+            <span class="nav-icon">💰</span>Finance
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Analytics</div>
+          <div class="nav-item" onclick="adminSection('reports', this)">
+            <span class="nav-icon">📈</span>Reports
+          </div>
+          <div class="nav-item" onclick="adminSection('announcements', this)">
+            <span class="nav-icon">📢</span>Announcements
+          </div>
+          <div class="nav-item" onclick="adminSection('settings', this)">
+            <span class="nav-icon">⚙️</span>Settings
+          </div>
+        </div>
+        <div class="sidebar-footer" onclick="doLogout()">
+          <div class="sf-avatar" id="adminAvatar">MA</div>
+          <div>
+            <div class="sf-name" id="adminName">Maria Reyes</div>
+            <div class="sf-role">Barangay Admin</div>
+          </div>
+          <div class="sf-logout">↩</div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <div class="main">
+        <div class="topbar">
+          <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="topbar-title" id="adminPageTitle">Dashboard</div>
+          <div class="topbar-search">
+            <svg
+              width="14"
+              height="14"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="#8a9ab0"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              type="text"
+              placeholder="Search residents, documents…"
+              id="adminSearch"
+              oninput="handleAdminSearch(this.value)"
+            />
+          </div>
+          <div class="topbar-right">
+            <div class="icon-btn">
+              🔔
+              <div class="notif-dot"></div>
+            </div>
+            <button class="btn-primary" onclick="openAddResidentModal()">
+              ＋ New Record
+            </button>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- ── DASHBOARD SECTION ── -->
+          <div class="section-view active" id="sv-dashboard">
+            <div class="stats-row">
+              <div class="stat-card c-gold">
+                <div class="stat-label">Total Residents</div>
+                <div class="stat-value">2,841</div>
+                <div class="stat-delta pos">↑ 38 this month</div>
+                <div class="stat-emoji">👥</div>
+              </div>
+              <div class="stat-card c-maroon">
+                <div class="stat-label">Docs Issued</div>
+                <div class="stat-value">127</div>
+                <div class="stat-delta pos">↑ 12 this week</div>
+                <div class="stat-emoji">📄</div>
+              </div>
+              <div class="stat-card c-blue">
+                <div class="stat-label">Households</div>
+                <div class="stat-value">694</div>
+                <div class="stat-delta pos">↑ 5 added</div>
+                <div class="stat-emoji">🏠</div>
+              </div>
+              <div class="stat-card c-red">
+                <div class="stat-label">Active Blotter</div>
+                <div class="stat-value">9</div>
+                <div class="stat-delta neg">↑ 3 new cases</div>
+                <div class="stat-emoji">⚠️</div>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Recent Residents</div>
+                  <span
+                    class="card-action"
+                    onclick="adminSection('residents', null)"
+                    >View all →</span
+                  >
+                </div>
+                <table id="dashResidentTable">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Purok</th>
+                      <th>Civil Status</th>
+                      <th>Status</th>
+                      <th>Registered</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashResidentBody"></tbody>
+                </table>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 16px">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">Quick Actions</div>
+                  </div>
+                  <div class="qa-grid">
+                    <div
+                      class="qa-btn"
+                      onclick="adminSection('certificates', null)"
+                    >
+                      <div class="qa-icon">🎖️</div>
+                      <div class="qa-label">Issue Certificate</div>
+                    </div>
+                    <div class="qa-btn" onclick="openAddResidentModal()">
+                      <div class="qa-icon">📝</div>
+                      <div class="qa-label">Add Resident</div>
+                    </div>
+                    <div class="qa-btn" onclick="adminSection('blotter', null)">
+                      <div class="qa-icon">⚠️</div>
+                      <div class="qa-label">New Blotter</div>
+                    </div>
+                    <div
+                      class="qa-btn"
+                      onclick="adminSection('announcements', null)"
+                    >
+                      <div class="qa-icon">📢</div>
+                      <div class="qa-label">Announcement</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">Recent Activity</div>
+                  </div>
+                  <div class="activity-list" id="dashActivity"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="three-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Documents Issued</div>
+                  <span class="card-action">2026</span>
+                </div>
+                <div class="chart-bars">
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 40px"></div>
+                    <span class="bar-label">Jan</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 55px"></div>
+                    <span class="bar-label">Feb</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 38px"></div>
+                    <span class="bar-label">Mar</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 65px"></div>
+                    <span class="bar-label">Apr</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 52px"></div>
+                    <span class="bar-label">May</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar active" style="height: 72px"></div>
+                    <span class="bar-label">Jun</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Population</div>
+                </div>
+                <div class="donut-wrap">
+                  <div class="donut">
+                    <svg width="90" height="90" viewBox="0 0 90 90">
+                      <circle
+                        cx="45"
+                        cy="45"
+                        r="35"
+                        fill="none"
+                        stroke="#f0ebe2"
+                        stroke-width="12"
+                      />
+                      <circle
+                        cx="45"
+                        cy="45"
+                        r="35"
+                        fill="none"
+                        stroke="#7b1c2e"
+                        stroke-width="12"
+                        stroke-dasharray="88 132"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="45"
+                        cy="45"
+                        r="35"
+                        fill="none"
+                        stroke="#c9a96e"
+                        stroke-width="12"
+                        stroke-dasharray="66 154"
+                        stroke-dashoffset="-88"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="45"
+                        cy="45"
+                        r="35"
+                        fill="none"
+                        stroke="#2c1a1d"
+                        stroke-width="12"
+                        stroke-dasharray="46 174"
+                        stroke-dashoffset="-154"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <div class="donut-center">
+                      <div class="donut-pct">2.8K</div>
+                      <div class="donut-sub">Total</div>
+                    </div>
+                  </div>
+                  <div class="legend">
+                    <div class="leg-item">
+                      <div
+                        class="leg-dot"
+                        style="background: var(--maroon)"
+                      ></div>
+                      <div class="leg-text">
+                        Adults<span class="leg-val"> 40%</span>
+                      </div>
+                    </div>
+                    <div class="leg-item">
+                      <div
+                        class="leg-dot"
+                        style="background: var(--gold)"
+                      ></div>
+                      <div class="leg-text">
+                        Youth<span class="leg-val"> 30%</span>
+                      </div>
+                    </div>
+                    <div class="leg-item">
+                      <div
+                        class="leg-dot"
+                        style="background: var(--navy)"
+                      ></div>
+                      <div class="leg-text">
+                        Seniors<span class="leg-val"> 30%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Upcoming Events</div>
+                  <span class="card-action">Add →</span>
+                </div>
+                <div class="up-list">
+                  <div class="up-item">
+                    <div class="up-date">
+                      <div class="up-day">10</div>
+                      <div class="up-month">Jun</div>
+                    </div>
+                    <div>
+                      <div class="up-title">Assembly Meeting</div>
+                      <div class="up-desc">Barangay Hall · 9:00 AM</div>
+                    </div>
+                  </div>
+                  <div class="up-item">
+                    <div class="up-date">
+                      <div class="up-day">15</div>
+                      <div class="up-month">Jun</div>
+                    </div>
+                    <div>
+                      <div class="up-title">Medical Mission</div>
+                      <div class="up-desc">Multi-Purpose Hall</div>
+                    </div>
+                  </div>
+                  <div class="up-item">
+                    <div class="up-date">
+                      <div class="up-day">20</div>
+                      <div class="up-month">Jun</div>
+                    </div>
+                    <div>
+                      <div class="up-title">Blotter Hearing #007</div>
+                      <div class="up-desc">Lupon · 2:00 PM</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── RESIDENTS SECTION ── -->
+          <div class="section-view" id="sv-residents">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+              "
+            >
+              <div>
+                <h2
+                  style="
+                    font-family: &quot;DM Serif Display&quot;, serif;
+                    font-size: 22px;
+                    font-weight: 400;
+                  "
+                >
+                  Residents
+                </h2>
+                <p
+                  style="
+                    font-size: 13px;
+                    color: var(--text-muted);
+                    margin-top: 2px;
+                  "
+                >
+                  Total: 2,841 registered residents
+                </p>
+              </div>
+              <button class="btn-primary" onclick="openAddResidentModal()">
+                ＋ Add Resident
+              </button>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Resident Registry</div>
+                <div style="display: flex; gap: 8px">
+                  <select
+                    class="cert-select"
+                    style="min-width: 120px"
+                    onchange="filterResidents(this.value)"
+                  >
+                    <option value="">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="New">New</option>
+                  </select>
+                </div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Purok</th>
+                    <th>Civil Status</th>
+                    <th>Status</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="residentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ── HOUSEHOLDS SECTION ── -->
+          <div class="section-view" id="sv-households">
+            <div
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h2
+                  style="
+                    font-family: &quot;DM Serif Display&quot;, serif;
+                    font-size: 22px;
+                    font-weight: 400;
+                  "
+                >
+                  Households
+                </h2>
+                <p style="font-size: 13px; color: var(--text-muted)">
+                  694 registered households
+                </p>
+              </div>
+              <button class="btn-primary">＋ Add Household</button>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Household Registry</div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Household No.</th>
+                    <th>Head of Family</th>
+                    <th>Purok</th>
+                    <th>Members</th>
+                    <th>Classification</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="doc-num">HH-2026-001</span></td>
+                    <td><div class="res-name">Juan dela Cruz</div></td>
+                    <td>Purok 3</td>
+                    <td>4</td>
+                    <td>Regular</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">HH-2026-002</span></td>
+                    <td><div class="res-name">Roberto Lim</div></td>
+                    <td>Purok 5</td>
+                    <td>3</td>
+                    <td>Senior Citizen</td>
+                    <td><span class="badge badge-gold">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">HH-2026-003</span></td>
+                    <td><div class="res-name">Ana Maria Santos</div></td>
+                    <td>Purok 1</td>
+                    <td>1</td>
+                    <td>Solo Parent</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">HH-2026-004</span></td>
+                    <td><div class="res-name">Pedro Mendoza</div></td>
+                    <td>Purok 4</td>
+                    <td>5</td>
+                    <td>Regular</td>
+                    <td><span class="badge badge-red">Inactive</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ── DOCUMENTS SECTION ── -->
+          <div class="section-view" id="sv-documents">
+            <div
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h2
+                  style="
+                    font-family: &quot;DM Serif Display&quot;, serif;
+                    font-size: 22px;
+                    font-weight: 400;
+                  "
+                >
+                  Documents
+                </h2>
+                <p style="font-size: 13px; color: var(--text-muted)">
+                  Track all issued documents
+                </p>
+              </div>
+              <button
+                class="btn-primary"
+                onclick="adminSection('certificates', null)"
+              >
+                ＋ Issue Document
+              </button>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Document Log</div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Doc No.</th>
+                    <th>Type</th>
+                    <th>Recipient</th>
+                    <th>Purpose</th>
+                    <th>Issued Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="doc-num">BC-2026-0127</span></td>
+                    <td><div class="doc-type">Barangay Clearance</div></td>
+                    <td>Juan dela Cruz</td>
+                    <td>Employment</td>
+                    <td>Jun 2, 2026</td>
+                    <td><span class="badge badge-green">Issued</span></td>
+                    <td>
+                      <button
+                        class="btn-secondary"
+                        style="padding: 4px 10px; font-size: 11.5px"
+                        onclick="printCert('clearance', 'Juan dela Cruz')"
+                      >
+                        🖨 Print
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">CI-2026-0043</span></td>
+                    <td>
+                      <div class="doc-type">Certificate of Indigency</div>
+                    </td>
+                    <td>Roberto Lim</td>
+                    <td>Medical Assistance</td>
+                    <td>Jun 1, 2026</td>
+                    <td><span class="badge badge-green">Issued</span></td>
+                    <td>
+                      <button
+                        class="btn-secondary"
+                        style="padding: 4px 10px; font-size: 11.5px"
+                        onclick="printCert('indigency', 'Roberto Lim')"
+                      >
+                        🖨 Print
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">BP-2026-0018</span></td>
+                    <td><div class="doc-type">Business Permit</div></td>
+                    <td>Ana Maria Santos</td>
+                    <td>Business Renewal</td>
+                    <td>May 30, 2026</td>
+                    <td><span class="badge badge-gold">Pending</span></td>
+                    <td>
+                      <button
+                        class="btn-secondary"
+                        style="padding: 4px 10px; font-size: 11.5px"
+                      >
+                        Review
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">CR-2026-0091</span></td>
+                    <td>
+                      <div class="doc-type">Certificate of Residency</div>
+                    </td>
+                    <td>Luisa Fernandez</td>
+                    <td>School Enrollment</td>
+                    <td>May 28, 2026</td>
+                    <td><span class="badge badge-green">Issued</span></td>
+                    <td>
+                      <button
+                        class="btn-secondary"
+                        style="padding: 4px 10px; font-size: 11.5px"
+                        onclick="printCert('residency', 'Luisa Fernandez')"
+                      >
+                        🖨 Print
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ── CERTIFICATES SECTION ── -->
+          <div class="section-view" id="sv-certificates">
+            <div
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+              "
+            >
+              <div>
+                <h2
+                  style="
+                    font-family: &quot;DM Serif Display&quot;, serif;
+                    font-size: 22px;
+                    font-weight: 400;
+                  "
+                >
+                  Certificate Issuance
+                </h2>
+                <p style="font-size: 13px; color: var(--text-muted)">
+                  Generate and print official barangay certificates
+                </p>
+              </div>
+            </div>
+
+            <div class="cert-container">
+              <div class="cert-controls">
+                <div>
+                  <label class="form-label" style="margin-bottom: 4px"
+                    >Certificate Type</label
+                  >
+                  <select
+                    class="cert-select"
+                    id="certType"
+                    onchange="updateCertPreview()"
+                  >
+                    <option value="clearance">Barangay Clearance</option>
+                    <option value="indigency">Certificate of Indigency</option>
+                    <option value="residency">Certificate of Residency</option>
+                    <option value="good_moral">
+                      Certificate of Good Moral Character
+                    </option>
+                    <option value="business">Business Permit</option>
+                    <option value="solo_parent">Solo Parent Certificate</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" style="margin-bottom: 4px"
+                    >Recipient</label
+                  >
+                  <select
+                    class="cert-select"
+                    id="certRecipient"
+                    onchange="updateCertPreview()"
+                  >
+                    <option value="Juan dela Cruz">Juan dela Cruz</option>
+                    <option value="Ana Maria Santos">Ana Maria Santos</option>
+                    <option value="Roberto Lim">Roberto Lim</option>
+                    <option value="Luisa Fernandez">Luisa Fernandez</option>
+                    <option value="Pedro Mendoza">Pedro Mendoza</option>
+                    <option value="Carla Reyes">Carla Reyes</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" style="margin-bottom: 4px"
+                    >Purpose</label
+                  >
+                  <input
+                    class="cert-select"
+                    type="text"
+                    id="certPurpose"
+                    placeholder="Employment, Loan, etc."
+                    oninput="updateCertPreview()"
+                    style="min-width: 200px"
+                  />
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    gap: 8px;
+                    align-items: flex-end;
+                    margin-left: auto;
+                  "
+                >
+                  <button class="btn-secondary" onclick="updateCertPreview()">
+                    🔄 Refresh
+                  </button>
+                  <button class="btn-primary" onclick="window.print()">
+                    🖨️ Print Certificate
+                  </button>
+                </div>
+              </div>
+
+              <div class="cert-preview" id="certPreview">
+                <!-- Certificate rendered here by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ── BLOTTER SECTION ── -->
+          <div class="section-view" id="sv-blotter">
+            <div
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h2
+                  style="
+                    font-family: &quot;DM Serif Display&quot;, serif;
+                    font-size: 22px;
+                    font-weight: 400;
+                  "
+                >
+                  Blotter Records
+                </h2>
+                <p style="font-size: 13px; color: var(--text-muted)">
+                  9 active cases
+                </p>
+              </div>
+              <button
+                class="btn-primary"
+                onclick="showToast('Blotter form coming soon', 'info')"
+              >
+                ＋ New Blotter
+              </button>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Case Log</div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case No.</th>
+                    <th>Type</th>
+                    <th>Complainant</th>
+                    <th>Respondent</th>
+                    <th>Filed</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="doc-num">BL-2026-009</span></td>
+                    <td>Noise Complaint</td>
+                    <td>Maria Santos</td>
+                    <td>Pedro Villanueva</td>
+                    <td>Jun 3, 2026</td>
+                    <td class="priority-med">Medium</td>
+                    <td><span class="badge badge-gold">Ongoing</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">BL-2026-008</span></td>
+                    <td>Property Dispute</td>
+                    <td>Jose Reyes</td>
+                    <td>Carmen Lopez</td>
+                    <td>Jun 1, 2026</td>
+                    <td class="priority-high">High</td>
+                    <td>
+                      <span class="badge badge-red">Pending Hearing</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">BL-2026-007</span></td>
+                    <td>Physical Injury</td>
+                    <td>Roberto Lim</td>
+                    <td>Unknown</td>
+                    <td>May 28, 2026</td>
+                    <td class="priority-high">High</td>
+                    <td><span class="badge badge-gold">Investigation</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">BL-2026-006</span></td>
+                    <td>Verbal Abuse</td>
+                    <td>Carla Reyes</td>
+                    <td>Mark Dela Cruz</td>
+                    <td>May 25, 2026</td>
+                    <td class="priority-low">Low</td>
+                    <td><span class="badge badge-green">Resolved</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">BL-2026-005</span></td>
+                    <td>Theft</td>
+                    <td>Pedro Mendoza</td>
+                    <td>Unknown</td>
+                    <td>May 22, 2026</td>
+                    <td class="priority-high">High</td>
+                    <td>
+                      <span class="badge badge-blue">Referred to PNP</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ── OFFICIALS SECTION ── -->
+          <div class="section-view" id="sv-officials">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Barangay Officials
+              </h2>
+              <p style="font-size: 13px; color: var(--text-muted)">
+                Term: 2023–2026
+              </p>
+            </div>
+            <div
+              class="stats-row"
+              style="grid-template-columns: repeat(3, 1fr)"
+            >
+              <div class="card" style="padding: 20px; text-align: center">
+                <div style="font-size: 36px; margin-bottom: 10px">👑</div>
+                <div style="font-weight: 700; font-size: 15px">Maria Reyes</div>
+                <div style="font-size: 12px; color: var(--text-muted)">
+                  Barangay Captain
+                </div>
+                <div style="margin-top: 8px">
+                  <span class="badge badge-green">Active</span>
+                </div>
+              </div>
+              <div class="card" style="padding: 20px; text-align: center">
+                <div style="font-size: 36px; margin-bottom: 10px">👔</div>
+                <div style="font-weight: 700; font-size: 15px">José Cruz</div>
+                <div style="font-size: 12px; color: var(--text-muted)">
+                  Kagawad – Peace & Order
+                </div>
+                <div style="margin-top: 8px">
+                  <span class="badge badge-green">Active</span>
+                </div>
+              </div>
+              <div class="card" style="padding: 20px; text-align: center">
+                <div style="font-size: 36px; margin-bottom: 10px">👔</div>
+                <div style="font-weight: 700; font-size: 15px">Ana Santos</div>
+                <div style="font-size: 12px; color: var(--text-muted)">
+                  Kagawad – Health
+                </div>
+                <div style="margin-top: 8px">
+                  <span class="badge badge-green">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── FINANCE SECTION ── -->
+          <div class="section-view" id="sv-finance">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Finance & Revenue
+              </h2>
+            </div>
+            <div class="stats-row">
+              <div class="stat-card c-green">
+                <div class="stat-label">Total Income</div>
+                <div class="stat-value">₱184K</div>
+                <div class="stat-delta pos">↑ 12% vs last month</div>
+                <div class="stat-emoji">💰</div>
+              </div>
+              <div class="stat-card c-maroon">
+                <div class="stat-label">Total Expenses</div>
+                <div class="stat-value">₱112K</div>
+                <div class="stat-delta">This month</div>
+                <div class="stat-emoji">💳</div>
+              </div>
+              <div class="stat-card c-gold">
+                <div class="stat-label">Document Fees</div>
+                <div class="stat-value">₱38,500</div>
+                <div class="stat-delta pos">↑ from 127 docs</div>
+                <div class="stat-emoji">📋</div>
+              </div>
+              <div class="stat-card c-blue">
+                <div class="stat-label">IRA Balance</div>
+                <div class="stat-value">₱2.4M</div>
+                <div class="stat-delta">Annual allocation</div>
+                <div class="stat-emoji">🏦</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Recent Transactions</div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Jun 3, 2026</td>
+                    <td>Barangay Clearance Fees (8 pcs)</td>
+                    <td><span class="badge badge-green">Income</span></td>
+                    <td>₱800</td>
+                    <td>₱38,500</td>
+                  </tr>
+                  <tr>
+                    <td>Jun 2, 2026</td>
+                    <td>Medical Mission Supplies</td>
+                    <td><span class="badge badge-red">Expense</span></td>
+                    <td>₱12,500</td>
+                    <td>₱37,700</td>
+                  </tr>
+                  <tr>
+                    <td>Jun 1, 2026</td>
+                    <td>Business Permit Fees (3 pcs)</td>
+                    <td><span class="badge badge-green">Income</span></td>
+                    <td>₱1,500</td>
+                    <td>₱50,200</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ── REPORTS SECTION ── -->
+          <div class="section-view" id="sv-reports">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Reports & Analytics
+              </h2>
+            </div>
+            <div class="three-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Documents Issued (2026)</div>
+                </div>
+                <div class="chart-bars" style="height: 130px">
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 40px"></div>
+                    <span class="bar-label">Jan</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 55px"></div>
+                    <span class="bar-label">Feb</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 38px"></div>
+                    <span class="bar-label">Mar</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 65px"></div>
+                    <span class="bar-label">Apr</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 52px"></div>
+                    <span class="bar-label">May</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar active" style="height: 72px"></div>
+                    <span class="bar-label">Jun</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Population Breakdown</div>
+                </div>
+                <div class="donut-wrap">
+                  <div class="donut">
+                    <svg width="90" height="90" viewBox="0 0 90 90">
+                      <circle
+                        cx="45"
+                        cy="45"
+                        r="35"
+                        fill="none"
+                        stroke="#f0ebe2"
+                        stroke-width="12"
+                      />
+                      <circle
+                        cx="45"
+                        cy="45"
+                        r="35"
+                        fill="none"
+                        stroke="#7b1c2e"
+                        stroke-width="12"
+                        stroke-dasharray="88 132"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="45"
+                        cy="45"
+                        r="35"
+                        fill="none"
+                        stroke="#c9a96e"
+                        stroke-width="12"
+                        stroke-dasharray="66 154"
+                        stroke-dashoffset="-88"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="45"
+                        cy="45"
+                        r="35"
+                        fill="none"
+                        stroke="#2c1a1d"
+                        stroke-width="12"
+                        stroke-dasharray="46 174"
+                        stroke-dashoffset="-154"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <div class="donut-center">
+                      <div class="donut-pct">2.8K</div>
+                      <div class="donut-sub">Total</div>
+                    </div>
+                  </div>
+                  <div class="legend">
+                    <div class="leg-item">
+                      <div
+                        class="leg-dot"
+                        style="background: var(--maroon)"
+                      ></div>
+                      <div class="leg-text">
+                        Adults<span class="leg-val"> 40%</span>
+                      </div>
+                    </div>
+                    <div class="leg-item">
+                      <div
+                        class="leg-dot"
+                        style="background: var(--gold)"
+                      ></div>
+                      <div class="leg-text">
+                        Youth<span class="leg-val"> 30%</span>
+                      </div>
+                    </div>
+                    <div class="leg-item">
+                      <div
+                        class="leg-dot"
+                        style="background: var(--navy)"
+                      ></div>
+                      <div class="leg-text">
+                        Seniors<span class="leg-val"> 30%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Blotter Summary</div>
+                </div>
+                <div class="card-body">
+                  <div style="display: flex; flex-direction: column; gap: 10px">
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 13px;
+                      "
+                    >
+                      <span>Total Cases Filed</span><strong>9</strong>
+                    </div>
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 13px;
+                      "
+                    >
+                      <span>Resolved</span
+                      ><strong style="color: #2e7d4f">3</strong>
+                    </div>
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 13px;
+                      "
+                    >
+                      <span>Ongoing</span
+                      ><strong style="color: #9a6900">4</strong>
+                    </div>
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 13px;
+                      "
+                    >
+                      <span>Referred to PNP</span
+                      ><strong style="color: #1a5ca8">2</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── ANNOUNCEMENTS SECTION ── -->
+          <div class="section-view" id="sv-announcements">
+            <div
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h2
+                  style="
+                    font-family: &quot;DM Serif Display&quot;, serif;
+                    font-size: 22px;
+                    font-weight: 400;
+                  "
+                >
+                  Announcements
+                </h2>
+              </div>
+              <button
+                class="btn-primary"
+                onclick="showToast('Announcement form coming soon', 'info')"
+              >
+                ＋ Post Announcement
+              </button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <div class="card">
+                <div class="card-header" style="background: var(--maroon-pale)">
+                  <div class="card-title" style="color: var(--maroon)">
+                    📢 Medical Mission – June 15
+                  </div>
+                  <span class="badge badge-green">Active</span>
+                </div>
+                <div class="card-body">
+                  <p style="font-size: 13px; line-height: 1.7">
+                    A free medical mission will be held on June 15, 2026 at the
+                    Multi-Purpose Hall. Services include general checkup, blood
+                    pressure monitoring, and free medicines. All residents are
+                    encouraged to attend.
+                  </p>
+                  <p
+                    style="
+                      font-size: 11.5px;
+                      color: var(--text-muted);
+                      margin-top: 8px;
+                    "
+                  >
+                    Posted June 3, 2026 · By Admin Maria Reyes
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🗳️ Barangay Assembly – June 10</div>
+                  <span class="badge badge-gold">Upcoming</span>
+                </div>
+                <div class="card-body">
+                  <p style="font-size: 13px; line-height: 1.7">
+                    All residents are invited to the regular Barangay Assembly
+                    on June 10, 2026 at 9:00 AM. Agenda includes budget updates,
+                    peace & order report, and community concerns.
+                  </p>
+                  <p
+                    style="
+                      font-size: 11.5px;
+                      color: var(--text-muted);
+                      margin-top: 8px;
+                    "
+                  >
+                    Posted June 1, 2026 · By Admin Maria Reyes
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── SETTINGS SECTION ── -->
+          <div class="section-view" id="sv-settings">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Settings
+              </h2>
+            </div>
+            <div class="two-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Barangay Information</div>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 14px"
+                >
+                  <div class="form-group-m">
+                    <label class="form-label-m">Barangay Name</label
+                    ><input class="form-input-m" value="San Jose" />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Municipality / City</label
+                    ><input class="form-input-m" value="Lipa City" />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Province</label
+                    ><input class="form-input-m" value="Batangas" />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Barangay Captain</label
+                    ><input class="form-input-m" value="Maria Reyes" />
+                  </div>
+                  <button
+                    class="btn-primary"
+                    onclick="showToast('Settings saved!', 'success')"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Certificate Settings</div>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 14px"
+                >
+                  <div class="form-group-m">
+                    <label class="form-label-m">Clearance Fee</label
+                    ><input class="form-input-m" value="₱100.00" />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Business Permit Fee</label
+                    ><input class="form-input-m" value="₱500.00" />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Indigency Certificate</label
+                    ><input class="form-input-m" value="Free" />
+                  </div>
+                  <button
+                    class="btn-primary"
+                    onclick="showToast('Settings saved!', 'success')"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /content -->
+      </div>
+      <!-- /main -->
+    </div>
+    <!-- /page-admin -->
+
+    <!-- ============================================================
+     PAGE: SUPER ADMIN DASHBOARD
+============================================================ -->
+    <div id="page-super_admin" class="page">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">👑</div>
+          <div class="brand-name">BMIS Super Admin</div>
+          <div class="brand-sub">System Administration</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Main</div>
+          <div
+            class="nav-item active"
+            onclick="saSection('sa-dashboard', this)"
+          >
+            <span class="nav-icon">📊</span>Dashboard
+          </div>
+          <div class="nav-item" onclick="saSection('sa-barangays', this)">
+            <span class="nav-icon">🏛️</span>Barangays<span class="nav-badge"
+              >4</span
+            >
+          </div>
+          <div class="nav-item" onclick="saSection('sa-users', this)">
+            <span class="nav-icon">👥</span>All Users
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">System</div>
+          <div class="nav-item" onclick="saSection('sa-settings', this)">
+            <span class="nav-icon">⚙️</span>System Settings
+          </div>
+          <div class="nav-item" onclick="saSection('sa-roles', this)">
+            <span class="nav-icon">🔐</span>User Roles
+          </div>
+          <div class="nav-item" onclick="saSection('sa-logs', this)">
+            <span class="nav-icon">📋</span>Audit Logs
+          </div>
+          <div class="nav-item" onclick="saSection('sa-backup', this)">
+            <span class="nav-icon">💾</span>Backup
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Analytics</div>
+          <div class="nav-item" onclick="saSection('sa-reports', this)">
+            <span class="nav-icon">📈</span>Reports
+          </div>
+          <div class="nav-item" onclick="saSection('sa-monitoring', this)">
+            <span class="nav-icon">👁️</span>Monitoring
+          </div>
+        </div>
+        <div class="sidebar-footer" onclick="doLogout()">
+          <div class="sf-avatar" id="saAvatar">JA</div>
+          <div>
+            <div class="sf-name" id="saName">John Admin</div>
+            <div class="sf-role">Super Admin</div>
+          </div>
+          <div class="sf-logout">↩</div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="topbar">
+          <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="topbar-title" id="saPageTitle">System Dashboard</div>
+          <div class="topbar-search">
+            <svg
+              width="14"
+              height="14"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="#8a9ab0"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input type="text" placeholder="Search barangays, users…" />
+          </div>
+          <div class="topbar-right">
+            <div class="icon-btn">
+              🔔
+              <div class="notif-dot"></div>
+            </div>
+            <button class="btn-primary">＋ New Barangay</button>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- SA DASHBOARD -->
+          <div class="section-view active" id="sa-dashboard">
+            <div class="stats-row">
+              <div class="stat-card c-maroon">
+                <div class="stat-label">Total Barangays</div>
+                <div class="stat-value">4</div>
+                <div class="stat-delta pos">All Active</div>
+                <div class="stat-emoji">🏛️</div>
+              </div>
+              <div class="stat-card c-gold">
+                <div class="stat-label">Total Residents</div>
+                <div class="stat-value">8,396</div>
+                <div class="stat-delta pos">↑ 126 this month</div>
+                <div class="stat-emoji">👥</div>
+              </div>
+              <div class="stat-card c-green">
+                <div class="stat-label">Active Admins</div>
+                <div class="stat-value">4</div>
+                <div class="stat-delta">All Operational</div>
+                <div class="stat-emoji">👨‍💼</div>
+              </div>
+              <div class="stat-card c-blue">
+                <div class="stat-label">System Uptime</div>
+                <div class="stat-value">99.9%</div>
+                <div class="stat-delta pos">⚡ Excellent</div>
+                <div class="stat-emoji">📡</div>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Barangay Overview</div>
+                  <span
+                    class="card-action"
+                    onclick="saSection('sa-barangays', null)"
+                    >View all →</span
+                  >
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Barangay</th>
+                      <th>Admin</th>
+                      <th>Residents</th>
+                      <th>Status</th>
+                      <th>Last Updated</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="res-name">San Jose</div></td>
+                      <td>Maria Reyes</td>
+                      <td>2,841</td>
+                      <td><span class="badge badge-green">Active</span></td>
+                      <td>Jun 2, 2026</td>
+                    </tr>
+                    <tr>
+                      <td><div class="res-name">Barangay 1</div></td>
+                      <td>José Cruz</td>
+                      <td>1,520</td>
+                      <td><span class="badge badge-green">Active</span></td>
+                      <td>Jun 1, 2026</td>
+                    </tr>
+                    <tr>
+                      <td><div class="res-name">Barangay 2</div></td>
+                      <td>Ana Santos</td>
+                      <td>1,890</td>
+                      <td><span class="badge badge-green">Active</span></td>
+                      <td>May 31, 2026</td>
+                    </tr>
+                    <tr>
+                      <td><div class="res-name">Barangay 3</div></td>
+                      <td>Carlos Mendoza</td>
+                      <td>2,145</td>
+                      <td><span class="badge badge-green">Active</span></td>
+                      <td>May 30, 2026</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 16px">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">System Operations</div>
+                  </div>
+                  <div class="qa-grid">
+                    <div class="qa-btn" onclick="saSection('sa-roles', null)">
+                      <div class="qa-icon">🔐</div>
+                      <div class="qa-label">Manage Admins</div>
+                    </div>
+                    <div
+                      class="qa-btn"
+                      onclick="saSection('sa-settings', null)"
+                    >
+                      <div class="qa-icon">⚙️</div>
+                      <div class="qa-label">System Settings</div>
+                    </div>
+                    <div class="qa-btn" onclick="saSection('sa-logs', null)">
+                      <div class="qa-icon">📋</div>
+                      <div class="qa-label">Audit Logs</div>
+                    </div>
+                    <div class="qa-btn" onclick="saSection('sa-backup', null)">
+                      <div class="qa-icon">💾</div>
+                      <div class="qa-label">Backup DB</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">System Activity</div>
+                  </div>
+                  <div class="activity-list">
+                    <div class="act-item">
+                      <div
+                        class="act-dot"
+                        style="background: var(--maroon)"
+                      ></div>
+                      <div>
+                        <div class="act-text">
+                          <strong>Maria Reyes</strong> created 5 new residents
+                        </div>
+                        <div class="act-time">1 hr ago</div>
+                      </div>
+                    </div>
+                    <div class="act-item">
+                      <div
+                        class="act-dot"
+                        style="background: var(--gold)"
+                      ></div>
+                      <div>
+                        <div class="act-text">
+                          System backup completed successfully
+                        </div>
+                        <div class="act-time">3 hrs ago</div>
+                      </div>
+                    </div>
+                    <div class="act-item">
+                      <div class="act-dot" style="background: #c0392b"></div>
+                      <div>
+                        <div class="act-text">
+                          Failed login attempt from unknown IP
+                        </div>
+                        <div class="act-time">5 hrs ago</div>
+                      </div>
+                    </div>
+                    <div class="act-item">
+                      <div class="act-dot" style="background: #3a6ea5"></div>
+                      <div>
+                        <div class="act-text">
+                          <strong>Ana Santos</strong> issued 8 documents
+                        </div>
+                        <div class="act-time">1 day ago</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SA BARANGAYS -->
+          <div class="section-view" id="sa-barangays">
+            <div
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h2
+                  style="
+                    font-family: &quot;DM Serif Display&quot;, serif;
+                    font-size: 22px;
+                    font-weight: 400;
+                  "
+                >
+                  Barangay Management
+                </h2>
+              </div>
+              <button class="btn-primary">＋ Add Barangay</button>
+            </div>
+            <div class="barangay-grid">
+              <div class="brgy-card">
+                <div class="brgy-name">Barangay San Jose</div>
+                <div class="brgy-admin">Admin: Maria Reyes</div>
+                <div class="brgy-count">2,841</div>
+                <div class="brgy-label">Total Residents</div>
+                <div class="brgy-status">
+                  <span class="badge badge-green">Active</span>
+                </div>
+              </div>
+              <div class="brgy-card">
+                <div class="brgy-name">Barangay 1</div>
+                <div class="brgy-admin">Admin: José Cruz</div>
+                <div class="brgy-count">1,520</div>
+                <div class="brgy-label">Total Residents</div>
+                <div class="brgy-status">
+                  <span class="badge badge-green">Active</span>
+                </div>
+              </div>
+              <div class="brgy-card">
+                <div class="brgy-name">Barangay 2</div>
+                <div class="brgy-admin">Admin: Ana Santos</div>
+                <div class="brgy-count">1,890</div>
+                <div class="brgy-label">Total Residents</div>
+                <div class="brgy-status">
+                  <span class="badge badge-green">Active</span>
+                </div>
+              </div>
+              <div class="brgy-card">
+                <div class="brgy-name">Barangay 3</div>
+                <div class="brgy-admin">Admin: Carlos Mendoza</div>
+                <div class="brgy-count">2,145</div>
+                <div class="brgy-label">Total Residents</div>
+                <div class="brgy-status">
+                  <span class="badge badge-green">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SA USERS -->
+          <div class="section-view" id="sa-users">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                User Management
+              </h2>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">All Users</div>
+                <button
+                  class="btn-primary"
+                  style="font-size: 12px; padding: 6px 12px"
+                >
+                  ＋ Add User
+                </button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Barangay</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="res-name">Maria Reyes</div></td>
+                    <td>maria@bmis.gov.ph</td>
+                    <td><span class="badge badge-gold">Admin</span></td>
+                    <td>San Jose</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                    <td>
+                      <button
+                        class="btn-secondary"
+                        style="padding: 4px 10px; font-size: 11.5px"
+                      >
+                        Edit
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><div class="res-name">John Admin</div></td>
+                    <td>admin@bmis.gov.ph</td>
+                    <td><span class="badge badge-red">Super Admin</span></td>
+                    <td>All</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                    <td>
+                      <button
+                        class="btn-secondary"
+                        style="padding: 4px 10px; font-size: 11.5px"
+                      >
+                        Edit
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><div class="res-name">Juan Dela Cruz</div></td>
+                    <td>juan@resident.gov.ph</td>
+                    <td><span class="badge badge-gray">User</span></td>
+                    <td>San Jose</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                    <td>
+                      <button
+                        class="btn-secondary"
+                        style="padding: 4px 10px; font-size: 11.5px"
+                      >
+                        Edit
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SA SETTINGS -->
+          <div class="section-view" id="sa-settings">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                System Settings
+              </h2>
+            </div>
+            <div class="two-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">System Configuration</div>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 14px"
+                >
+                  <div class="form-group-m">
+                    <label class="form-label-m">System Name</label
+                    ><input
+                      class="form-input-m"
+                      value="BMIS – Barangay Management Information System"
+                    />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Municipality</label
+                    ><input class="form-input-m" value="Lipa City, Batangas" />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">System Version</label
+                    ><input class="form-input-m" value="2.4.1" disabled />
+                  </div>
+                  <button
+                    class="btn-primary"
+                    onclick="showToast('System settings saved!', 'success')"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Security Settings</div>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 14px"
+                >
+                  <div class="form-group-m">
+                    <label class="form-label-m">Session Timeout (minutes)</label
+                    ><input class="form-input-m" value="30" />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Max Login Attempts</label
+                    ><input class="form-input-m" value="5" />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Password Policy</label
+                    ><select class="form-select-m">
+                      <option>Strong (min 8 chars)</option>
+                      <option>Moderate (min 6 chars)</option>
+                    </select>
+                  </div>
+                  <button
+                    class="btn-primary"
+                    onclick="showToast('Security settings saved!', 'success')"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SA AUDIT LOGS -->
+          <div class="section-view" id="sa-logs">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Audit Logs
+              </h2>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">System Audit Trail</div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Module</th>
+                    <th>IP Address</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="doc-num">2026-06-06 09:42:11</span></td>
+                    <td>maria@bmis.gov.ph</td>
+                    <td>Added 5 residents</td>
+                    <td>Residents</td>
+                    <td>192.168.1.10</td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">2026-06-06 07:15:03</span></td>
+                    <td>system</td>
+                    <td>Auto backup completed</td>
+                    <td>System</td>
+                    <td>localhost</td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">2026-06-05 23:11:47</span></td>
+                    <td>unknown</td>
+                    <td>Failed login attempt</td>
+                    <td>Auth</td>
+                    <td>103.22.84.11</td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">2026-06-05 14:30:22</span></td>
+                    <td>admin@bmis.gov.ph</td>
+                    <td>Issued 8 certificates</td>
+                    <td>Documents</td>
+                    <td>192.168.1.5</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SA BACKUP -->
+          <div class="section-view" id="sa-backup">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Database Backup
+              </h2>
+            </div>
+            <div class="two-col" style="grid-template-columns: 1fr 1fr">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Create Backup</div>
+                </div>
+                <div class="card-body">
+                  <p
+                    style="
+                      font-size: 13px;
+                      color: var(--text-muted);
+                      margin-bottom: 16px;
+                    "
+                  >
+                    Create a full system backup including all barangay data,
+                    residents, documents, and settings.
+                  </p>
+                  <button
+                    class="btn-primary"
+                    style="width: 100%"
+                    onclick="
+                      showToast(
+                        'Backup initiated! This may take a few minutes.',
+                        'info',
+                      )
+                    "
+                  >
+                    💾 Start Backup Now
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Backup History</div>
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Size</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Jun 6, 2026 07:15</td>
+                      <td>14.2 MB</td>
+                      <td><span class="badge badge-green">Success</span></td>
+                    </tr>
+                    <tr>
+                      <td>Jun 5, 2026 07:15</td>
+                      <td>14.0 MB</td>
+                      <td><span class="badge badge-green">Success</span></td>
+                    </tr>
+                    <tr>
+                      <td>Jun 4, 2026 07:15</td>
+                      <td>13.8 MB</td>
+                      <td><span class="badge badge-green">Success</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SA ROLES -->
+          <div class="section-view" id="sa-roles">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                User Roles & Permissions
+              </h2>
+            </div>
+            <div class="three-col">
+              <div class="card">
+                <div class="card-header" style="background: var(--maroon)">
+                  <div class="card-title" style="color: #fff">
+                    👑 Super Admin
+                  </div>
+                </div>
+                <div class="card-body">
+                  <ul
+                    style="
+                      list-style: none;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 8px;
+                      font-size: 12.5px;
+                    "
+                  >
+                    <li>✅ Full system access</li>
+                    <li>✅ Manage all barangays</li>
+                    <li>✅ Manage admin accounts</li>
+                    <li>✅ View audit logs</li>
+                    <li>✅ System configuration</li>
+                    <li>✅ Database backup</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header" style="background: var(--gold-light)">
+                  <div class="card-title">🏛️ Admin</div>
+                </div>
+                <div class="card-body">
+                  <ul
+                    style="
+                      list-style: none;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 8px;
+                      font-size: 12.5px;
+                    "
+                  >
+                    <li>✅ Manage residents</li>
+                    <li>✅ Issue certificates</li>
+                    <li>✅ Manage households</li>
+                    <li>✅ Blotter management</li>
+                    <li>✅ Finance tracking</li>
+                    <li>❌ System settings</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">👤 User/Resident</div>
+                </div>
+                <div class="card-body">
+                  <ul
+                    style="
+                      list-style: none;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 8px;
+                      font-size: 12.5px;
+                    "
+                  >
+                    <li>✅ View own profile</li>
+                    <li>✅ Request documents</li>
+                    <li>✅ Track requests</li>
+                    <li>✅ View announcements</li>
+                    <li>❌ Edit other records</li>
+                    <li>❌ Administrative access</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SA REPORTS -->
+          <div class="section-view" id="sa-reports">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                System Reports
+              </h2>
+            </div>
+            <div class="stats-row">
+              <div class="stat-card c-maroon">
+                <div class="stat-label">Total Certificates</div>
+                <div class="stat-value">482</div>
+                <div class="stat-delta">All Barangays, 2026</div>
+                <div class="stat-emoji">🎖️</div>
+              </div>
+              <div class="stat-card c-gold">
+                <div class="stat-label">Total Residents</div>
+                <div class="stat-value">8,396</div>
+                <div class="stat-delta pos">↑ 3.2% this year</div>
+                <div class="stat-emoji">👥</div>
+              </div>
+              <div class="stat-card c-blue">
+                <div class="stat-label">Blotter Cases</div>
+                <div class="stat-value">31</div>
+                <div class="stat-delta">YTD across all barangays</div>
+                <div class="stat-emoji">⚠️</div>
+              </div>
+              <div class="stat-card c-green">
+                <div class="stat-label">Revenue Collected</div>
+                <div class="stat-value">₱184K</div>
+                <div class="stat-delta pos">This month</div>
+                <div class="stat-emoji">💰</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SA MONITORING -->
+          <div class="section-view" id="sa-monitoring">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                System Monitoring
+              </h2>
+            </div>
+            <div class="stats-row">
+              <div class="stat-card c-green">
+                <div class="stat-label">Server Status</div>
+                <div class="stat-value" style="font-size: 18px">Online</div>
+                <div class="stat-delta pos">✅ All systems go</div>
+                <div class="stat-emoji">🖥️</div>
+              </div>
+              <div class="stat-card c-blue">
+                <div class="stat-label">Response Time</div>
+                <div class="stat-value">42ms</div>
+                <div class="stat-delta pos">⚡ Excellent</div>
+                <div class="stat-emoji">⏱️</div>
+              </div>
+              <div class="stat-card c-gold">
+                <div class="stat-label">DB Connections</div>
+                <div class="stat-value">12</div>
+                <div class="stat-delta">of 100 max</div>
+                <div class="stat-emoji">🔗</div>
+              </div>
+              <div class="stat-card c-maroon">
+                <div class="stat-label">Active Sessions</div>
+                <div class="stat-value">7</div>
+                <div class="stat-delta">Current users</div>
+                <div class="stat-emoji">👤</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /content -->
+      </div>
+      <!-- /main -->
+    </div>
+    <!-- /page-super_admin -->
+
+    <!-- ============================================================
+     PAGE: USER / RESIDENT DASHBOARD
+============================================================ -->
+    <div id="page-user" class="page">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">👤</div>
+          <div class="brand-name">Barangay San Jose</div>
+          <div class="brand-sub">Resident Portal</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Main</div>
+          <div
+            class="nav-item active"
+            onclick="userSection('u-dashboard', this)"
+          >
+            <span class="nav-icon">📊</span>Dashboard
+          </div>
+          <div class="nav-item" onclick="userSection('u-profile', this)">
+            <span class="nav-icon">👤</span>My Profile
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Services</div>
+          <div class="nav-item" onclick="userSection('u-documents', this)">
+            <span class="nav-icon">📄</span>My Documents
+          </div>
+          <div class="nav-item" onclick="userSection('u-request', this)">
+            <span class="nav-icon">📋</span>Request Document
+          </div>
+          <div class="nav-item" onclick="userSection('u-track', this)">
+            <span class="nav-icon">🔍</span>Track Request
+          </div>
+          <div class="nav-item" onclick="userSection('u-announcements', this)">
+            <span class="nav-icon">📢</span>Announcements
+          </div>
+        </div>
+        <div class="sidebar-footer" onclick="doLogout()">
+          <div class="sf-avatar" id="userAvatar">JD</div>
+          <div>
+            <div class="sf-name" id="userName">Juan Dela Cruz</div>
+            <div class="sf-role">Resident</div>
+          </div>
+          <div class="sf-logout">↩</div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="topbar">
+          <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="topbar-title" id="userPageTitle">My Dashboard</div>
+          <div style="flex: 1"></div>
+          <div class="topbar-right">
+            <div class="icon-btn">
+              🔔
+              <div class="notif-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- USER DASHBOARD -->
+          <div class="section-view active" id="u-dashboard">
+            <div class="portal-welcome">
+              <div class="pw-text">
+                <h2 id="userGreeting">Good Morning, Juan!</h2>
+                <p>Welcome to your Barangay San Jose Resident Portal</p>
+              </div>
+              <div class="pw-seal">🏛️</div>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-card c-maroon">
+                <div class="stat-label">My Documents</div>
+                <div class="stat-value">5</div>
+                <div class="stat-delta pos">All approved</div>
+                <div class="stat-emoji">📄</div>
+              </div>
+              <div class="stat-card c-gold">
+                <div class="stat-label">Pending Requests</div>
+                <div class="stat-value">2</div>
+                <div class="stat-delta">In process</div>
+                <div class="stat-emoji">⏳</div>
+              </div>
+              <div class="stat-card c-blue">
+                <div class="stat-label">Total Requests</div>
+                <div class="stat-value">12</div>
+                <div class="stat-delta">This year</div>
+                <div class="stat-emoji">📋</div>
+              </div>
+              <div class="stat-card c-green">
+                <div class="stat-label">My Status</div>
+                <div class="stat-value" style="font-size: 20px">Active</div>
+                <div class="stat-delta pos">✓ Verified</div>
+                <div class="stat-emoji">✅</div>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">My Recent Documents</div>
+                  <span
+                    class="card-action"
+                    onclick="userSection('u-documents', null)"
+                    >View all →</span
+                  >
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Document Type</th>
+                      <th>Purpose</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div class="doc-type">Barangay Clearance</div>
+                        <div class="doc-num">BC-2026-0127</div>
+                      </td>
+                      <td>Employment</td>
+                      <td>Jun 2, 2026</td>
+                      <td><span class="badge badge-green">Issued</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="doc-type">Certificate of Indigency</div>
+                        <div class="doc-num">CI-2026-0043</div>
+                      </td>
+                      <td>Medical</td>
+                      <td>Apr 15, 2026</td>
+                      <td><span class="badge badge-green">Issued</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="doc-type">Certificate of Residency</div>
+                        <div class="doc-num">CR-2026-0055</div>
+                      </td>
+                      <td>School</td>
+                      <td>Mar 8, 2026</td>
+                      <td><span class="badge badge-green">Issued</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="doc-type">Barangay Clearance</div>
+                        <div class="doc-num">BC-2026-0091</div>
+                      </td>
+                      <td>Loan</td>
+                      <td>Feb 20, 2026</td>
+                      <td><span class="badge badge-gold">Processing</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 16px">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">Quick Actions</div>
+                  </div>
+                  <div class="qa-grid">
+                    <div
+                      class="qa-btn"
+                      onclick="userSection('u-request', null)"
+                    >
+                      <div class="qa-icon">📋</div>
+                      <div class="qa-label">Request Document</div>
+                    </div>
+                    <div class="qa-btn" onclick="userSection('u-track', null)">
+                      <div class="qa-icon">🔍</div>
+                      <div class="qa-label">Track Request</div>
+                    </div>
+                    <div
+                      class="qa-btn"
+                      onclick="userSection('u-profile', null)"
+                    >
+                      <div class="qa-icon">👤</div>
+                      <div class="qa-label">Update Profile</div>
+                    </div>
+                    <div
+                      class="qa-btn"
+                      onclick="userSection('u-announcements', null)"
+                    >
+                      <div class="qa-icon">📢</div>
+                      <div class="qa-label">Announcements</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">Barangay Info</div>
+                  </div>
+                  <div
+                    class="card-body"
+                    style="
+                      font-size: 13px;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 8px;
+                    "
+                  >
+                    <div style="display: flex; gap: 8px">
+                      <span>🏛️</span>
+                      <div>
+                        <strong>Barangay San Jose</strong>
+                        <div style="color: var(--text-muted); font-size: 12px">
+                          Lipa City, Batangas
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display: flex; gap: 8px">
+                      <span>👑</span>
+                      <div>
+                        <strong>Barangay Captain</strong>
+                        <div style="color: var(--text-muted); font-size: 12px">
+                          Maria Reyes
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display: flex; gap: 8px">
+                      <span>🕐</span>
+                      <div>
+                        <strong>Office Hours</strong>
+                        <div style="color: var(--text-muted); font-size: 12px">
+                          Mon–Fri, 8:00 AM – 5:00 PM
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display: flex; gap: 8px">
+                      <span>📞</span>
+                      <div>
+                        <strong>Contact</strong>
+                        <div style="color: var(--text-muted); font-size: 12px">
+                          (043) 123-4567
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- USER PROFILE -->
+          <div class="section-view" id="u-profile">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                My Profile
+              </h2>
+            </div>
+            <div class="two-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Personal Information</div>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 14px"
+                >
+                  <div class="form-row">
+                    <div class="form-group-m">
+                      <label class="form-label-m">First Name</label
+                      ><input class="form-input-m" value="Juan" />
+                    </div>
+                    <div class="form-group-m">
+                      <label class="form-label-m">Last Name</label
+                      ><input class="form-input-m" value="Dela Cruz" />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group-m">
+                      <label class="form-label-m">Date of Birth</label
+                      ><input
+                        class="form-input-m"
+                        type="date"
+                        value="1992-03-15"
+                      />
+                    </div>
+                    <div class="form-group-m">
+                      <label class="form-label-m">Gender</label
+                      ><select class="form-select-m">
+                        <option>Male</option>
+                        <option>Female</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Civil Status</label
+                    ><select class="form-select-m">
+                      <option>Married</option>
+                      <option>Single</option>
+                      <option>Widowed</option>
+                      <option>Separated</option>
+                    </select>
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Address</label
+                    ><input
+                      class="form-input-m"
+                      value="123 Sampaguita St., Purok 3, Brgy. San Jose"
+                    />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Contact Number</label
+                    ><input class="form-input-m" value="09123456789" />
+                  </div>
+                  <button
+                    class="btn-primary"
+                    onclick="showToast('Profile updated!', 'success')"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Account Details</div>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 14px"
+                >
+                  <div style="text-align: center; padding: 20px 0">
+                    <div
+                      style="
+                        width: 72px;
+                        height: 72px;
+                        border-radius: 50%;
+                        background: var(--maroon);
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 26px;
+                        font-weight: 700;
+                        color: #fff;
+                        margin-bottom: 12px;
+                      "
+                    >
+                      JD
+                    </div>
+                    <div style="font-weight: 700; font-size: 16px">
+                      Juan Dela Cruz
+                    </div>
+                    <div style="font-size: 12.5px; color: var(--text-muted)">
+                      juan@resident.gov.ph
+                    </div>
+                    <div style="margin-top: 8px">
+                      <span class="badge badge-green">Active Resident</span>
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      border-top: 1px solid var(--border);
+                      padding-top: 16px;
+                    "
+                  >
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text-muted);
+                        margin-bottom: 12px;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 0.06em;
+                      "
+                    >
+                      Resident Info
+                    </div>
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                        font-size: 13px;
+                      "
+                    >
+                      <div
+                        style="display: flex; justify-content: space-between"
+                      >
+                        <span style="color: var(--text-muted)">Purok</span
+                        ><strong>Purok 3</strong>
+                      </div>
+                      <div
+                        style="display: flex; justify-content: space-between"
+                      >
+                        <span style="color: var(--text-muted)">Registered</span
+                        ><strong>Jan 15, 2020</strong>
+                      </div>
+                      <div
+                        style="display: flex; justify-content: space-between"
+                      >
+                        <span style="color: var(--text-muted)"
+                          >Voter Status</span
+                        ><strong>Registered</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- USER DOCUMENTS -->
+          <div class="section-view" id="u-documents">
+            <div
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h2
+                  style="
+                    font-family: &quot;DM Serif Display&quot;, serif;
+                    font-size: 22px;
+                    font-weight: 400;
+                  "
+                >
+                  My Documents
+                </h2>
+              </div>
+              <button
+                class="btn-primary"
+                onclick="userSection('u-request', null)"
+              >
+                ＋ Request New
+              </button>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Document History</div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Doc No.</th>
+                    <th>Type</th>
+                    <th>Purpose</th>
+                    <th>Date Requested</th>
+                    <th>Date Issued</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="doc-num">BC-2026-0127</span></td>
+                    <td>Barangay Clearance</td>
+                    <td>Employment</td>
+                    <td>Jun 1, 2026</td>
+                    <td>Jun 2, 2026</td>
+                    <td><span class="badge badge-green">Issued</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">CI-2026-0043</span></td>
+                    <td>Certificate of Indigency</td>
+                    <td>Medical</td>
+                    <td>Apr 14, 2026</td>
+                    <td>Apr 15, 2026</td>
+                    <td><span class="badge badge-green">Issued</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">CR-2026-0055</span></td>
+                    <td>Certificate of Residency</td>
+                    <td>School</td>
+                    <td>Mar 7, 2026</td>
+                    <td>Mar 8, 2026</td>
+                    <td><span class="badge badge-green">Issued</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">BC-2026-0091</span></td>
+                    <td>Barangay Clearance</td>
+                    <td>Loan</td>
+                    <td>Feb 19, 2026</td>
+                    <td>—</td>
+                    <td><span class="badge badge-gold">Processing</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="doc-num">GM-2025-0203</span></td>
+                    <td>Good Moral Character</td>
+                    <td>Travel</td>
+                    <td>Nov 10, 2025</td>
+                    <td>Nov 11, 2025</td>
+                    <td><span class="badge badge-green">Issued</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- USER REQUEST -->
+          <div class="section-view" id="u-request">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Request a Document
+              </h2>
+            </div>
+            <div class="two-col" style="grid-template-columns: 1fr 1fr">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">New Document Request</div>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 14px"
+                >
+                  <div class="form-group-m">
+                    <label class="form-label-m">Document Type</label>
+                    <select class="form-select-m">
+                      <option>Barangay Clearance</option>
+                      <option>Certificate of Indigency</option>
+                      <option>Certificate of Residency</option>
+                      <option>Certificate of Good Moral Character</option>
+                      <option>Business Permit</option>
+                      <option>Solo Parent Certificate</option>
+                    </select>
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">Purpose / Reason</label
+                    ><input
+                      class="form-input-m"
+                      placeholder="e.g., Employment, School Enrollment, Loan Application"
+                    />
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m">No. of Copies</label
+                    ><select class="form-select-m">
+                      <option>1</option>
+                      <option>2</option>
+                      <option>3</option>
+                    </select>
+                  </div>
+                  <div class="form-group-m">
+                    <label class="form-label-m"
+                      >Notes / Additional Info (Optional)</label
+                    ><textarea
+                      class="form-input-m"
+                      rows="3"
+                      placeholder="Any specific instructions or additional information…"
+                      style="resize: vertical"
+                    ></textarea>
+                  </div>
+                  <button
+                    class="btn-primary"
+                    onclick="
+                      showToast(
+                        'Document request submitted! You will be notified when ready.',
+                        'success',
+                      )
+                    "
+                  >
+                    Submit Request
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Document Guide</div>
+                </div>
+                <div class="card-body">
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 14px;
+                      font-size: 13px;
+                    "
+                  >
+                    <div>
+                      <strong>Barangay Clearance</strong>
+                      <div
+                        style="
+                          color: var(--text-muted);
+                          font-size: 12px;
+                          margin-top: 3px;
+                        "
+                      >
+                        Requirements: Valid ID · Processing: Same Day · Fee:
+                        ₱100
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        border-top: 1px solid var(--border);
+                        padding-top: 14px;
+                      "
+                    >
+                      <strong>Certificate of Indigency</strong>
+                      <div
+                        style="
+                          color: var(--text-muted);
+                          font-size: 12px;
+                          margin-top: 3px;
+                        "
+                      >
+                        Requirements: None · Processing: Same Day · Fee: Free
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        border-top: 1px solid var(--border);
+                        padding-top: 14px;
+                      "
+                    >
+                      <strong>Certificate of Residency</strong>
+                      <div
+                        style="
+                          color: var(--text-muted);
+                          font-size: 12px;
+                          margin-top: 3px;
+                        "
+                      >
+                        Requirements: Valid ID · Processing: Same Day · Fee:
+                        ₱100
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        border-top: 1px solid var(--border);
+                        padding-top: 14px;
+                      "
+                    >
+                      <strong>Business Permit</strong>
+                      <div
+                        style="
+                          color: var(--text-muted);
+                          font-size: 12px;
+                          margin-top: 3px;
+                        "
+                      >
+                        Requirements: BIR Form, DTI · Processing: 3–5 Days ·
+                        Fee: ₱500
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- USER TRACK -->
+          <div class="section-view" id="u-track">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Track My Request
+              </h2>
+            </div>
+            <div class="card" style="max-width: 560px">
+              <div class="card-header">
+                <div class="card-title">Request Tracker</div>
+              </div>
+              <div class="card-body">
+                <div class="form-group-m">
+                  <label class="form-label-m">Enter Request Number</label>
+                  <div style="display: flex; gap: 8px">
+                    <input
+                      class="form-input-m"
+                      placeholder="e.g. BC-2026-0091"
+                      id="trackInput"
+                    /><button class="btn-primary" onclick="trackRequest()">
+                      Track
+                    </button>
+                  </div>
+                </div>
+                <div id="trackResult" style="margin-top: 16px"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- USER ANNOUNCEMENTS -->
+          <div class="section-view" id="u-announcements">
+            <div style="margin-bottom: 20px">
+              <h2
+                style="
+                  font-family: &quot;DM Serif Display&quot;, serif;
+                  font-size: 22px;
+                  font-weight: 400;
+                "
+              >
+                Barangay Announcements
+              </h2>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <div class="card">
+                <div class="card-header" style="background: var(--maroon-pale)">
+                  <div class="card-title" style="color: var(--maroon)">
+                    📢 Medical Mission – June 15, 2026
+                  </div>
+                  <span class="badge badge-green">Active</span>
+                </div>
+                <div class="card-body">
+                  <p style="font-size: 13px; line-height: 1.7">
+                    A free medical mission will be held on June 15, 2026 at the
+                    Multi-Purpose Hall. Services include general checkup, blood
+                    pressure monitoring, and free medicines. All residents are
+                    encouraged to attend.
+                  </p>
+                  <p
+                    style="
+                      font-size: 11.5px;
+                      color: var(--text-muted);
+                      margin-top: 8px;
+                    "
+                  >
+                    Posted June 3, 2026
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    🗳️ Barangay Assembly – June 10, 2026
+                  </div>
+                  <span class="badge badge-gold">Upcoming</span>
+                </div>
+                <div class="card-body">
+                  <p style="font-size: 13px; line-height: 1.7">
+                    All residents are invited to the regular Barangay Assembly
+                    on June 10, 2026 at 9:00 AM at the Barangay Hall. Agenda:
+                    budget updates, peace & order report, community concerns.
+                  </p>
+                  <p
+                    style="
+                      font-size: 11.5px;
+                      color: var(--text-muted);
+                      margin-top: 8px;
+                    "
+                  >
+                    Posted June 1, 2026
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    💧 Water Service Interruption Notice
+                  </div>
+                  <span class="badge badge-red">Important</span>
+                </div>
+                <div class="card-body">
+                  <p style="font-size: 13px; line-height: 1.7">
+                    Please be advised of a scheduled water service interruption
+                    on June 8, 2026 from 8:00 AM to 5:00 PM for maintenance.
+                    Please store sufficient water in advance.
+                  </p>
+                  <p
+                    style="
+                      font-size: 11.5px;
+                      color: var(--text-muted);
+                      margin-top: 8px;
+                    "
+                  >
+                    Posted May 30, 2026
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /content -->
+      </div>
+      <!-- /main -->
+    </div>
+    <!-- /page-user -->
+
+    <!-- ============================================================
+     MODAL: ADD RESIDENT
+============================================================ -->
+    <div class="modal-overlay" id="addResidentModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">Add New Resident</div>
+          <button class="modal-close" onclick="closeModal('addResidentModal')">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group-m">
+              <label class="form-label-m">First Name</label
+              ><input
+                class="form-input-m"
+                id="newFirstName"
+                placeholder="Juan"
+              />
+            </div>
+            <div class="form-group-m">
+              <label class="form-label-m">Last Name</label
+              ><input
+                class="form-input-m"
+                id="newLastName"
+                placeholder="Dela Cruz"
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group-m">
+              <label class="form-label-m">Date of Birth</label
+              ><input class="form-input-m" type="date" id="newDOB" />
+            </div>
+            <div class="form-group-m">
+              <label class="form-label-m">Gender</label>
+              <select class="form-select-m" id="newGender">
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group-m">
+              <label class="form-label-m">Civil Status</label>
+              <select class="form-select-m" id="newCivil">
+                <option>Single</option>
+                <option>Married</option>
+                <option>Widowed</option>
+                <option>Separated</option>
+              </select>
+            </div>
+            <div class="form-group-m">
+              <label class="form-label-m">Purok</label>
+              <select class="form-select-m" id="newPurok">
+                <option>Purok 1</option>
+                <option>Purok 2</option>
+                <option>Purok 3</option>
+                <option>Purok 4</option>
+                <option>Purok 5</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group-m">
+            <label class="form-label-m">Contact Number</label
+            ><input
+              class="form-input-m"
+              id="newContact"
+              placeholder="09xxxxxxxxx"
+            />
+          </div>
+          <div class="form-group-m">
+            <label class="form-label-m">Address</label
+            ><input
+              class="form-input-m"
+              id="newAddress"
+              placeholder="Street, Purok, Barangay"
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn-secondary"
+            onclick="closeModal('addResidentModal')"
+          >
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="saveNewResident()">
+            Save Resident
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- SIDEBAR BACKDROP (mobile) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
+  </body>
+</html>
